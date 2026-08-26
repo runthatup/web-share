@@ -205,7 +205,12 @@ export function Main() {
               </div>
               
               {/* Footer Text */}
-              <div className="text-sm text-gray-600 text-center sm:text-right">
+              <div className="text-sm text-gray-600 text-center sm:text-right space-y-2">
+                <p>
+                  <a href="/privacy" className="hover:text-[#CC0256]">
+                    Privacy Policy
+                  </a>
+                </p>
                 <p>© {new Date().getFullYear()} RunThatUp. Available on iOS • Android coming soon</p>
               </div>
             </div>
