@@ -276,7 +276,7 @@ export function Landing() {
         {/* ——— hero ——— */}
         <section className="relative flex min-h-[100svh] items-center">
           {/* mobile scrim — keeps CTAs legible while the scene stays forward */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#0A0F17]/85 via-[#0A0F17]/30 to-transparent sm:hidden" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#0A0F17]/95 via-[#0A0F17]/50 to-transparent sm:hidden" />
           <div className="relative mx-auto w-full max-w-6xl px-5 md:px-8">
             <div
               className={`max-w-2xl transition-all duration-500 ${
@@ -341,8 +341,8 @@ export function Landing() {
                       <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF2E6E]" />
                       {coarse
                         ? tilt === "on"
-                          ? "That's you on the route. Tilt to steer."
-                          : "That's you on the route. Drag to steer."
+                          ? "That's you on the route. Tilt to steer. Swipe for more."
+                          : "That's you on the route. Drag to steer. Swipe for more."
                         : "That's you on the route. Move your cursor to steer, hold shift for a boost."}
                     </p>
                   ))}
@@ -350,8 +350,8 @@ export function Landing() {
             </div>
           </div>
 
-          {/* scroll cue — MotionConfig stills it under reduced motion */}
-          {(
+          {/* scroll cue — desktop only, the mobile hint line carries it */}
+          {!coarse && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: playing ? 0 : 1 }}
@@ -364,9 +364,7 @@ export function Landing() {
               aria-hidden
             >
               <p className="mb-3 whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.2em] text-[#8B98A9]">
-                {coarse
-                  ? "Swipe to see who's moving"
-                  : "Scroll to see who's moving"}
+                Scroll to see who&apos;s moving
               </p>
               <div className="mx-auto flex h-12 w-px flex-col overflow-hidden">
                 <motion.span

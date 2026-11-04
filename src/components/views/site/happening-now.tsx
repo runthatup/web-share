@@ -34,7 +34,7 @@ function EventTile({ e, featured }: { e: GlobeEvent; featured: boolean }) {
       .join(", ") || "Anywhere"
   return (
     <a
-      href={`${SHARE_BASE}/event/${e.id}`}
+      href={`${SHARE_BASE}/event/detail/${e.id}`}
       className={`group block shrink-0 snap-start overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] transition-all duration-300 hover:-translate-y-1 hover:border-white/25 ${
         featured ? "w-full sm:w-[420px]" : "w-[300px] sm:w-[340px]"
       }`}

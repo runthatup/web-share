@@ -6,8 +6,14 @@ import { ShareEvent, type EventPreview } from "@/src/components/views/share/Shar
 // Shared links: share.runthatup.com/event/{id} renders the real event when
 // it's public; anything else gets the generic open-in-app landing.
 function eventIdFrom(path?: string[]): string | null {
-  if (!path || path.length !== 2 || path[0] !== "event") return null
-  return /^[a-zA-Z0-9-]+$/.test(path[1]) ? path[1] : null
+  if (!path || path[0] !== "event") return null
+  // canonical /event/detail/{id} (matches the app's universal-link route) plus
+  // legacy /event/{id} links already out in the wild
+  const id =
+    path.length === 2 ? path[1]
+    : path.length === 3 && path[1] === "detail" ? path[2]
+    : null
+  return id && /^[a-zA-Z0-9-]+$/.test(id) ? id : null
 }
 
 async function fetchPreview(id: string): Promise<EventPreview | null> {
