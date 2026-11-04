@@ -17,13 +17,11 @@ export function Cursor() {
     let rx = -100, ry = -100
     let hovering = false
     let down = false
-    let visible = false
     let raf = 0
 
     const onMove = (e: PointerEvent) => {
       x = e.clientX
       y = e.clientY
-      visible = true
       const t = e.target as HTMLElement | null
       hovering = !!t?.closest(
         "a, button, [role='button'], input, select, textarea, [data-hover]",
@@ -37,7 +35,6 @@ export function Cursor() {
     const onDown = () => (down = true)
     const onUp = () => (down = false)
     const onLeave = () => {
-      visible = false
       if (dot.current) dot.current.style.opacity = "0"
       if (ring.current) ring.current.style.opacity = "0"
     }

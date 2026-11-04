@@ -2,13 +2,12 @@
 
 import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Footprints, Radio, Zap } from "lucide-react"
+import { Footprints, Radio, Sparkle, Zap } from "lucide-react"
 import { subscribeGlobeEvents, type GlobeEvent } from "./live-feed"
 import { sceneState } from "./scene/sceneState"
 
-// ~170 world units ≈ one 5k loop — session "distance" is honest derived math:
-// seconds on this page × a stated 5:20/km pace.
-const LOOP_KM = 5
+// Session "distance" is honest derived math: seconds on this page × a
+// stated 5:12/km pace.
 const KM_PER_SEC = 0.00312 // 5:12/km pace
 
 function EventLine({ e }: { e: GlobeEvent }) {
@@ -39,6 +38,8 @@ export function Hud() {
   const [hidden, setHidden] = useState(false)
   const [boost, setBoost] = useState(0)
   const [meter, setMeter] = useState(1)
+  const [sparks, setSparks] = useState(0)
+  const [laps, setLaps] = useState(0)
 
   useEffect(() => subscribeGlobeEvents(setEvents), [])
 
@@ -63,13 +64,14 @@ export function Hud() {
       setHidden(sceneState.scroll > 0.1)
       setBoost(sceneState.boost)
       setMeter(sceneState.boostMeter)
+      setSparks(sceneState.sparks)
+      setLaps(sceneState.laps)
     }, 200)
     return () => clearInterval(id)
   }, [])
 
   const km = elapsed * KM_PER_SEC
   const steps = Math.round(elapsed * 2.9) // ~2.9 steps/sec running cadence
-  const loops = km / LOOP_KM
   const e = shown.length ? shown[tick % shown.length] : null
 
   return (
@@ -84,21 +86,28 @@ export function Hud() {
         <span className="inline-flex shrink-0 items-center gap-2">
           <Footprints className="h-3.5 w-3.5 text-[#FF2E6E]" />
           <span className="font-display font-bold text-white tabular-nums">
-            {km.toFixed(2)} <span className="text-[10px] font-medium text-[#7D899B]">km</span>
+            {km.toFixed(2)} <span className="text-[11px] font-medium text-[#8B98A9]">km</span>
           </span>
-          <span className="hidden text-[#7D899B] sm:inline">
-            {steps.toLocaleString()} steps{loops >= 0.05 && ` · ${loops.toFixed(1)} loops`}
+          <span className="hidden text-[#8B98A9] sm:inline">
+            {steps.toLocaleString()} steps{laps > 0 && ` · Lap ${laps}`}
           </span>
+          {/* sparks banked — appears once you've grabbed one */}
+          {sparks > 0 && (
+            <span className="inline-flex items-center gap-1" title="Sparks collected">
+              <Sparkle className="h-3 w-3 text-[#FFC542]" />
+              <span className="font-semibold text-[#FFC542] tabular-nums">{sparks}</span>
+            </span>
+          )}
           {/* NOS meter — amber when charged, flares while burning */}
           <span className="hidden items-center gap-1.5 sm:inline-flex" title="Hold shift to boost">
             <Zap
               className={`h-3.5 w-3.5 transition-colors duration-200 ${
-                boost > 0.05 ? "text-[#FFA113]" : "text-[#7D899B]"
+                boost > 0.05 ? "text-[#FFA113]" : "text-[#8B98A9]"
               }`}
             />
             <span className="h-1 w-8 overflow-hidden rounded-full bg-white/10">
               <span
-                className="block h-full rounded-full bg-[#FFA113]"
+                className="block h-full rounded-full bg-[#FFA113] transition-[width] duration-300 ease-out"
                 style={{ width: `${Math.round(meter * 100)}%` }}
               />
             </span>

@@ -45,7 +45,7 @@ export function ShareLanding() {
           <Image
             src="/rtu-outline.png"
             alt="RunThatUp"
-            width={72}
+            width={68}
             height={72}
             className="object-contain"
             priority
@@ -69,14 +69,14 @@ export function ShareLanding() {
           </a>
 
           <div className="mt-12 w-full max-w-xs border-t border-white/10 pt-8">
-            <p className="text-sm text-[#7D899B]">Don&apos;t have it yet?</p>
+            <p className="text-sm text-[#8B98A9]">Don&apos;t have it yet?</p>
             <StoreBadges className="mt-4 justify-center" />
           </div>
         </motion.div>
 
         <a
           href="/privacy"
-          className="absolute bottom-6 text-xs text-[#7D899B] transition-colors hover:text-white"
+          className="absolute bottom-6 text-xs text-[#8B98A9] transition-colors hover:text-white"
         >
           Privacy Policy
         </a>

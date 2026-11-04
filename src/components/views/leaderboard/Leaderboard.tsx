@@ -123,7 +123,7 @@ function LeaderboardInner() {
                   className="glass-solid flex items-center justify-between rounded-2xl px-4 py-3"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="w-8 text-center font-display text-sm font-semibold text-[#7D899B] tabular-nums">
+                    <span className="w-8 text-center font-display text-sm font-semibold text-[#8B98A9] tabular-nums">
                       {entry.rank}
                     </span>
                     <Avatar entry={entry} small />
@@ -131,14 +131,14 @@ function LeaderboardInner() {
                       <div className="truncate text-sm font-semibold text-white">
                         {entry.user.name || entry.user.username}
                       </div>
-                      <div className="truncate text-xs text-[#7D899B]">
+                      <div className="truncate text-xs text-[#8B98A9]">
                         @{entry.user.username}
                       </div>
                     </div>
                   </div>
                   <span className="font-display text-lg font-bold text-white tabular-nums">
                     {formatValue(entry.result.value)}
-                    <span className="ml-1 text-xs font-medium text-[#7D899B]">
+                    <span className="ml-1 text-xs font-medium text-[#8B98A9]">
                       {entry.result.unit}
                     </span>
                   </span>
@@ -196,14 +196,14 @@ function PodiumCard({
         <div className="truncate text-sm font-semibold text-white">
           {entry.user.name || entry.user.username}
         </div>
-        <div className="truncate text-xs text-[#7D899B]">
+        <div className="truncate text-xs text-[#8B98A9]">
           @{entry.user.username}
         </div>
       </div>
 
       <div className={`mt-2 font-display font-bold tabular-nums ${isFirst ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"} text-white`}>
         {formatValue(entry.result.value)}
-        <span className="ml-1 text-xs font-medium text-[#7D899B]">
+        <span className="ml-1 text-xs font-medium text-[#8B98A9]">
           {entry.result.unit}
         </span>
       </div>
@@ -261,7 +261,7 @@ function Shell({ children }: { children: React.ReactNode }) {
           <Image
             src="/rtu-outline.png"
             alt="RunThatUp"
-            width={26}
+            width={24}
             height={26}
             className="object-contain"
           />
@@ -271,7 +271,7 @@ function Shell({ children }: { children: React.ReactNode }) {
         </a>
         <main className="flex-1">{children}</main>
         <footer className="mt-14 border-t border-white/10 pt-8 text-center">
-          <p className="text-sm text-[#7D899B]">
+          <p className="text-sm text-[#8B98A9]">
             Compete in events like this one. Free on iOS and Android.
           </p>
           <StoreBadges className="mt-5 justify-center" />
@@ -300,7 +300,7 @@ function EmptyState({ title, body }: { title: string; body: string }) {
   return (
     <div className="flex min-h-[50vh] flex-col items-center justify-center text-center">
       <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/10 bg-white/5">
-        <Trophy className="h-6 w-6 text-[#7D899B]" />
+        <Trophy className="h-6 w-6 text-[#8B98A9]" />
       </span>
       <h1 className="mt-6 font-display text-3xl font-bold text-white">{title}</h1>
       <p className="mt-3 max-w-sm leading-relaxed text-[#9AA6B8]">{body}</p>

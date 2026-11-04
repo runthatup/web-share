@@ -67,7 +67,7 @@ export function ShareEvent({ event }: { event: EventPreview }) {
                   <Image
                     src="/rtu-outline.png"
                     alt=""
-                    width={56}
+                    width={53}
                     height={56}
                     className="opacity-60"
                   />
@@ -76,7 +76,7 @@ export function ShareEvent({ event }: { event: EventPreview }) {
               <span
                 className={`absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide ${
                   event.phase === "live"
-                    ? "bg-[#FF2E6E] text-white"
+                    ? "bg-[#D61755] text-white"
                     : event.phase === "upcoming"
                       ? "bg-[#111925]/90 text-[#FFA113]"
                       : "bg-[#111925]/90 text-[#9AA6B8]"
@@ -109,7 +109,7 @@ export function ShareEvent({ event }: { event: EventPreview }) {
                 </span>
               </div>
               {event.organizer.username && (
-                <p className="mt-3 text-xs text-[#7D899B]">
+                <p className="mt-3 text-xs text-[#8B98A9]">
                   Hosted by @{event.organizer.username}
                 </p>
               )}
@@ -125,14 +125,14 @@ export function ShareEvent({ event }: { event: EventPreview }) {
           </a>
 
           <div className="mt-10 w-full max-w-xs border-t border-white/10 pt-8">
-            <p className="text-sm text-[#7D899B]">Don&apos;t have it yet?</p>
+            <p className="text-sm text-[#8B98A9]">Don&apos;t have it yet?</p>
             <StoreBadges className="mt-4 justify-center" />
           </div>
         </motion.div>
 
         <a
           href="/privacy"
-          className="absolute bottom-6 text-xs text-[#7D899B] transition-colors hover:text-white"
+          className="absolute bottom-6 text-xs text-[#8B98A9] transition-colors hover:text-white"
         >
           Privacy Policy
         </a>

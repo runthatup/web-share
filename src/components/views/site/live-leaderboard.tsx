@@ -52,16 +52,16 @@ export function LiveLeaderboard() {
     <div className="glass-solid flex h-full flex-col rounded-3xl p-6 sm:p-8">
       <div className="mb-6 flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9AA6B8]">
-            <span className="relative flex h-2 w-2">
+          <h3 className="flex items-center gap-2 font-display text-xl font-semibold text-white">
+            <span className="relative flex h-2 w-2 shrink-0">
               <span className="absolute h-full w-full animate-ping rounded-full bg-[#FF2E6E] opacity-60" />
               <span className="h-2 w-2 rounded-full bg-[#FF2E6E]" />
             </span>
-            Live leaderboard
-          </div>
-          <h3 className="mt-2 truncate font-display text-xl font-semibold text-white">
-            {topLive?.title ?? "No event live right now"}
+            <span className="truncate">
+              {topLive?.title ?? "No event live right now"}
+            </span>
           </h3>
+          <p className="mt-1 text-xs text-[#8B98A9]">Live leaderboard</p>
         </div>
         <Trophy className="h-5 w-5 shrink-0 text-[#FFC542]" />
       </div>
@@ -110,7 +110,7 @@ export function LiveLeaderboard() {
                   {u.result.value >= 100
                     ? Math.round(u.result.value).toLocaleString()
                     : u.result.value.toFixed(1)}
-                  <span className="ml-1 text-[10px] font-medium text-[#7D899B]">
+                  <span className="ml-1 text-[11px] font-medium text-[#8B98A9]">
                     {u.result.unit}
                   </span>
                 </span>

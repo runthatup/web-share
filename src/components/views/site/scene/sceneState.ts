@@ -16,4 +16,8 @@ export const sceneState = {
   boostMeter: 1, // NOS charge 0..1 — drains while held, pads refill
   boostKey: false, // shift held (Landing sets this)
   padHit: -1, // last boost pad index triggered this lap
+  sparks: 0, // light motes collected so far
+  laps: 0, // completed loops — each one refunds a chunk of meter
+  ghostT: 0.09, // pace ghost's position on the loop, 0..1
+  sparkFlash: 0, // 1→0 decay on pickups — the runner flares briefly
 }

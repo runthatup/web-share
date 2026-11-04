@@ -21,6 +21,9 @@ export const routeCurve = (() => {
 // Curve params, spread so a lap offers three chances.
 export const BOOST_PADS = [0.16, 0.48, 0.81]
 
+// Corridor half-width — how far the runner may stray off the route line.
+export const LANE = 2.1
+
 export const loopLength = routeCurve.getLength()
 
 // Deterministic hash — event ids seed lanes/offsets/speeds stably.

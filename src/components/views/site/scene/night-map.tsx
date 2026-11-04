@@ -9,6 +9,8 @@ import { RouteRibbon } from "./route-ribbon"
 import { Runner } from "./runner"
 import { Packs } from "./packs"
 import { BoostPads } from "./boost-pads"
+import { Sparks } from "./sparks"
+import { Ghost } from "./ghost"
 import { ChaseCam } from "./chase-cam"
 
 // The "Live Night Map" — a nocturnal city you run through. Scroll cranes the
@@ -41,6 +43,8 @@ export function NightMap({ onCreated }: { onCreated?: () => void }) {
       <Terrain />
       <RouteRibbon />
       <BoostPads />
+      <Sparks />
+      <Ghost />
       <Packs />
       <Runner />
 

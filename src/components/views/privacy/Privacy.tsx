@@ -83,7 +83,7 @@ export function Privacy() {
           <Image
             src="/rtu-outline.png"
             alt=""
-            width={26}
+            width={24}
             height={26}
             className="object-contain"
           />
@@ -96,7 +96,7 @@ export function Privacy() {
           <h1 className="font-display text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl">
             Privacy Policy
           </h1>
-          <p className="text-sm text-[#7D899B]">Last updated: August 26, 2026</p>
+          <p className="text-sm text-[#8B98A9]">Last updated: August 26, 2026</p>
           <p className="text-base leading-relaxed text-[#9AA6B8]">
             How we collect, use, and protect information across the RunThatUp
             apps and websites.
@@ -135,7 +135,7 @@ export function Privacy() {
           </section>
         </article>
 
-        <footer className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-sm text-[#7D899B] sm:flex-row sm:items-center">
+        <footer className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-sm text-[#8B98A9] sm:flex-row sm:items-center">
           <a href="/" className="transition-colors hover:text-white">
             Back to home
           </a>

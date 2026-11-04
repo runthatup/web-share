@@ -35,15 +35,18 @@ export function ChaseCam() {
     const steerX = sceneState.steerCur * 2.1
     const nx = -tan.current.z
     const nz = tan.current.x
+    // deeper pullback on phones — the runner sits in the lower third and
+    // reads small instead of blobbing over the copy
+    const lead = 7 + narrow * 4
     chasePos.current.set(
-      runnerPos.current.x - tan.current.x * (4.6 + narrow * 3.2) + nx * steerX * 0.6,
-      runnerPos.current.y + 2.4 + narrow * 2.8,
-      runnerPos.current.z - tan.current.z * (4.6 + narrow * 3.2) + nz * steerX * 0.6,
+      runnerPos.current.x - tan.current.x * (4.6 + narrow * 4.2) + nx * steerX * 0.6,
+      runnerPos.current.y + 2.4 + narrow * 3.4,
+      runnerPos.current.z - tan.current.z * (4.6 + narrow * 4.2) + nz * steerX * 0.6,
     )
     chaseLook.current.set(
-      runnerPos.current.x + tan.current.x * 7 + nx * steerX * 0.4,
+      runnerPos.current.x + tan.current.x * lead + nx * steerX * 0.4,
       1.0,
-      runnerPos.current.z + tan.current.z * 7 + nz * steerX * 0.4,
+      runnerPos.current.z + tan.current.z * lead + nz * steerX * 0.4,
     )
 
     // — aerial pose: slow orbit over the map, run continues below —

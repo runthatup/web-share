@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import dynamic from "next/dynamic"
 import Image from "next/image"
 import {
@@ -26,6 +26,7 @@ import { Hud } from "./hud"
 import { Cursor } from "./cursor"
 import { subscribeGlobeEvents } from "./live-feed"
 import { LiveLeaderboard } from "./live-leaderboard"
+import { LiveStats } from "./live-stats"
 import { HappeningNow } from "./happening-now"
 
 const NightMap = dynamic(
@@ -69,16 +70,70 @@ function Reveal({
 export function Landing() {
   const reduced = useReducedMotion()
   const [webgl, setWebgl] = useState(false)
+  const [coarse, setCoarse] = useState(false)
+  const [tilt, setTilt] = useState<"off" | "on" | "needsPerm" | "unavailable">("off")
   const [sceneReady, setSceneReady] = useState(false)
   const { scrollYProgress } = useScroll()
   const railProgress = useSpring(scrollYProgress, { stiffness: 90, damping: 24 })
 
   useEffect(() => {
     setWebgl(canWebGL())
+    const isCoarse = window.matchMedia("(pointer: coarse)").matches
+    setCoarse(isCoarse)
+
+    // tilt-to-steer — the phone is the controller. iOS needs a user-gesture
+    // permission prompt (needsPerm → tappable chip in the hero); elsewhere
+    // the listener can attach right away.
+    if (!isCoarse || typeof DeviceOrientationEvent === "undefined") return
+    const doe = DeviceOrientationEvent as unknown as {
+      requestPermission?: () => Promise<string>
+    }
+    if (typeof doe.requestPermission === "function") {
+      setTilt("needsPerm")
+      return
+    }
+    attachTilt()
   }, [])
+
+  // gamma = left/right tilt → steer -1..1, ±28° full lock, ±2.5° dead zone.
+  // Guarded so a double-tap can't stack listeners; removed on unmount.
+  const tiltHandler = useRef<((e: DeviceOrientationEvent) => void) | null>(null)
+  const attachTilt = () => {
+    if (tiltHandler.current) return
+    const onTilt = (e: DeviceOrientationEvent) => {
+      if (e.gamma == null || sceneState.scroll >= 0.1) return
+      const g = Math.max(-28, Math.min(28, e.gamma))
+      sceneState.steer = Math.abs(g) < 2.5 ? 0 : g / 28
+    }
+    tiltHandler.current = onTilt
+    window.addEventListener("deviceorientation", onTilt)
+    setTilt("on")
+  }
+  useEffect(
+    () => () => {
+      if (tiltHandler.current)
+        window.removeEventListener("deviceorientation", tiltHandler.current)
+    },
+    [],
+  )
+
+  const requestTilt = async () => {
+    try {
+      const doe = DeviceOrientationEvent as unknown as {
+        requestPermission: () => Promise<string>
+      }
+      const res = await doe.requestPermission()
+      if (res === "granted") attachTilt()
+      else setTilt("unavailable")
+    } catch {
+      setTilt("unavailable")
+    }
+  }
 
   useMotionValueEvent(scrollYProgress, "change", (v) => {
     sceneState.scroll = v
+    // once the camera cranes away, hands off — the runner recentres itself
+    if (v >= 0.1) sceneState.steer = 0
   })
 
   useEffect(() => {
@@ -87,6 +142,15 @@ export function Landing() {
       sceneState.pointerY = (e.clientY / window.innerHeight) * 2 - 1
       // cursor steers you inside the corridor while you're in the hero
       if (sceneState.scroll < 0.1) sceneState.steer = sceneState.pointerX
+    }
+    const onDown = (e: PointerEvent) => {
+      // first touch should steer immediately, not only once you drag
+      if (e.pointerType === "touch" && sceneState.scroll < 0.1)
+        sceneState.steer = (e.clientX / window.innerWidth) * 2 - 1
+    }
+    const onUp = (e: PointerEvent) => {
+      // lifting a finger recentres; a mouse keeps its pointer position
+      if (e.pointerType === "touch") sceneState.steer = 0
     }
     const onKey = (e: KeyboardEvent) => {
       const down = e.type === "keydown"
@@ -100,10 +164,16 @@ export function Landing() {
         sceneState.steer = down ? 0.85 : sceneState.pointerX
     }
     window.addEventListener("pointermove", onMove, { passive: true })
+    window.addEventListener("pointerdown", onDown, { passive: true })
+    window.addEventListener("pointerup", onUp)
+    window.addEventListener("pointercancel", onUp)
     window.addEventListener("keydown", onKey)
     window.addEventListener("keyup", onKey)
     return () => {
       window.removeEventListener("pointermove", onMove)
+      window.removeEventListener("pointerdown", onDown)
+      window.removeEventListener("pointerup", onUp)
+      window.removeEventListener("pointercancel", onUp)
       window.removeEventListener("keydown", onKey)
       window.removeEventListener("keyup", onKey)
     }
@@ -154,7 +224,7 @@ export function Landing() {
             <Image
               src="/rtu-outline.png"
               alt="RunThatUp"
-              width={30}
+              width={28}
               height={30}
               className="object-contain"
             />
@@ -164,7 +234,7 @@ export function Landing() {
           </a>
           <a
             href="#download"
-            className="rounded-full bg-[#FF2E6E] px-4 py-2 text-sm font-semibold text-white transition-transform duration-200 hover:scale-[1.03] active:scale-95"
+            className="rounded-full bg-[#D61755] px-4 py-2 text-sm font-semibold text-white transition-transform duration-200 hover:scale-[1.03] active:scale-95"
           >
             Get the app
           </a>
@@ -174,7 +244,9 @@ export function Landing() {
       <main className="relative z-10">
         {/* ——— hero ——— */}
         <section className="relative flex min-h-[100svh] items-center">
-          <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
+          {/* mobile scrim — keeps CTAs legible while the scene stays forward */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#0A0F17]/85 via-[#0A0F17]/30 to-transparent sm:hidden" />
+          <div className="relative mx-auto w-full max-w-6xl px-5 md:px-8">
             <div className="max-w-2xl">
               <motion.h1
                 initial={{ opacity: 0, y: 34 }}
@@ -190,7 +262,7 @@ export function Landing() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, delay: 0.35, ease: EASE_OUT }}
-                className="mt-6 max-w-md text-lg leading-relaxed text-[#9AA6B8] md:text-xl"
+                className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-[#9AA6B8] md:text-xl"
               >
                 The social fitness app that turns steps, distance, and calories
                 into shared events. Every event is a live leaderboard.
@@ -202,15 +274,29 @@ export function Landing() {
                 className="mt-9"
               >
                 <StoreBadges />
-                <p className="mt-4 text-sm text-[#7D899B]">
+                <p className="mt-4 text-sm text-[#8B98A9]">
                   Free on iOS and Android.
                 </p>
-                {show3D && (
-                  <p className="mt-3 hidden items-center gap-2 text-xs text-[#7D899B] sm:flex">
-                    <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#FF2E6E]" />
-                    That&apos;s you on the route. Move your cursor to steer, hold shift for a boost.
-                  </p>
-                )}
+                {show3D &&
+                  (tilt === "needsPerm" ? (
+                    <button
+                      type="button"
+                      onClick={requestTilt}
+                      className="mt-3 flex items-center gap-2 rounded-full border border-[#FF2E6E]/40 bg-[#FF2E6E]/10 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#FF2E6E]/20"
+                    >
+                      <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#FF2E6E]" />
+                      Enable tilt steering
+                    </button>
+                  ) : (
+                    <p className="mt-3 flex items-center gap-2 text-xs text-[#8B98A9]">
+                      <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF2E6E]" />
+                      {coarse
+                        ? tilt === "on"
+                          ? "That's you on the route. Tilt to steer."
+                          : "That's you on the route. Drag to steer."
+                        : "That's you on the route. Move your cursor to steer, hold shift for a boost."}
+                    </p>
+                  ))}
               </motion.div>
             </div>
           </div>
@@ -224,7 +310,7 @@ export function Landing() {
               className="absolute bottom-20 left-1/2 -translate-x-1/2 text-center sm:bottom-8"
               aria-hidden
             >
-              <p className="mb-3 whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.2em] text-[#7D899B]">
+              <p className="mb-3 whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.2em] text-[#8B98A9]">
                 Scroll to see who&apos;s moving
               </p>
               <div className="mx-auto flex h-12 w-px flex-col overflow-hidden">
@@ -269,7 +355,7 @@ export function Landing() {
                       <h3 className="font-display text-xl font-semibold text-white md:text-2xl">
                         {step.title}
                       </h3>
-                      <p className="mt-2 max-w-md text-base leading-relaxed text-[#9AA6B8]">
+                      <p className="mt-2 max-w-md text-pretty text-base leading-relaxed text-[#9AA6B8]">
                         {step.body}
                       </p>
                     </div>
@@ -294,9 +380,14 @@ export function Landing() {
                 <LiveLeaderboard />
               </Reveal>
               <Reveal className="md:col-span-3" delay={0.12}>
-                <HappeningNow />
+                <LiveStats />
               </Reveal>
             </div>
+
+            {/* real events — a full-bleed rail under the panels */}
+            <Reveal className="mt-4" delay={0.18}>
+              <HappeningNow />
+            </Reveal>
 
             {/* feature copy — compact rows, not cards */}
             <div className="mt-16 grid gap-x-14 gap-y-9 md:grid-cols-2">
@@ -331,7 +422,7 @@ export function Landing() {
                       <f.icon className="h-[18px] w-[18px] text-[#FF2E6E]" />
                       {f.title}
                     </h3>
-                    <p className="mt-2 max-w-md leading-relaxed text-[#9AA6B8]">
+                    <p className="mt-2 max-w-md text-pretty leading-relaxed text-[#9AA6B8]">
                       {f.body}
                     </p>
                   </div>
@@ -353,7 +444,7 @@ export function Landing() {
               </h2>
             </Reveal>
             <Reveal delay={0.12}>
-              <p className="mx-auto mt-5 max-w-md text-lg leading-relaxed text-[#9AA6B8]">
+              <p className="mx-auto mt-5 max-w-md text-pretty text-lg leading-relaxed text-[#9AA6B8]">
                 Join an event tonight. Someone on the leaderboard is already
                 ahead of you.
               </p>
@@ -381,7 +472,7 @@ export function Landing() {
                 <Image
                   src="/rtu-outline.png"
                   alt=""
-                  width={28}
+                  width={26}
                   height={28}
                   className="object-contain"
                 />
@@ -389,7 +480,7 @@ export function Landing() {
                   <div className="font-display text-lg font-bold leading-tight text-white">
                     RunThatUp
                   </div>
-                  <div className="text-xs text-[#7D899B]">
+                  <div className="text-xs text-[#8B98A9]">
                     Move together on your own time.
                   </div>
                 </div>
@@ -424,7 +515,7 @@ export function Landing() {
               </nav>
             </div>
 
-            <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-[#7D899B] sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-[#8B98A9] sm:flex-row sm:items-center sm:justify-between">
               <span suppressHydrationWarning>
                 © {new Date().getFullYear()} RunThatUp
               </span>

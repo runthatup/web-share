@@ -54,6 +54,7 @@ export function BoostPads() {
           sceneState.padHit = i
           sceneState.boostMeter = 1
           sceneState.boost = Math.max(sceneState.boost, 0.9)
+          sceneState.sparkFlash = 1
         }
       } else if (d > 0.05 && sceneState.padHit === i) {
         sceneState.padHit = -1

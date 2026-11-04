@@ -37,7 +37,7 @@ export function StoreBadge({ store, className = "" }: StoreBadgeProps) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={isIOS ? "Download on the App Store" : "Get it on Google Play"}
-      className={`group inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.06] px-5 py-3 text-white transition-colors duration-300 hover:border-white/30 hover:bg-white/[0.12] ${className}`}
+      className={`group inline-flex items-center justify-center gap-3 rounded-2xl border border-white/15 bg-white/[0.06] px-5 py-3 text-white transition-colors duration-300 hover:border-white/30 hover:bg-white/[0.12] sm:justify-start ${className}`}
     >
       {isIOS ? <AppleGlyph /> : <PlayGlyph />}
       <span className="flex flex-col items-start leading-tight">
@@ -54,7 +54,7 @@ export function StoreBadge({ store, className = "" }: StoreBadgeProps) {
 
 export function StoreBadges({ className = "" }: { className?: string }) {
   return (
-    <div className={`flex flex-wrap items-center gap-3 ${className}`}>
+    <div className={`grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-center ${className}`}>
       <StoreBadge store="ios" />
       <StoreBadge store="android" />
     </div>
