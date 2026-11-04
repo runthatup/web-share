@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import dynamic from "next/dynamic"
 import Image from "next/image"
 import {
+  AnimatePresence,
   motion,
   MotionConfig,
   useReducedMotion,
@@ -14,9 +15,11 @@ import {
 import { ReactLenis } from "lenis/react"
 import {
   Activity,
+  Gamepad2,
   MapPin,
   MessagesSquare,
   Trophy,
+  Undo2,
 } from "lucide-react"
 import config from "@/src/config"
 import { StoreBadges } from "@/src/components/shared/store-badges"
@@ -72,6 +75,7 @@ export function Landing() {
   const [webgl, setWebgl] = useState(false)
   const [coarse, setCoarse] = useState(false)
   const [tilt, setTilt] = useState<"off" | "on" | "needsPerm" | "unavailable">("off")
+  const [playing, setPlaying] = useState(false)
   const [sceneReady, setSceneReady] = useState(false)
   const { scrollYProgress } = useScroll()
   const railProgress = useSpring(scrollYProgress, { stiffness: 90, damping: 24 })
@@ -133,7 +137,10 @@ export function Landing() {
   useMotionValueEvent(scrollYProgress, "change", (v) => {
     sceneState.scroll = v
     // once the camera cranes away, hands off — the runner recentres itself
-    if (v >= 0.1) sceneState.steer = 0
+    if (v >= 0.1) {
+      sceneState.steer = 0
+      setPlaying(false) // scrolled past the hero — restore the overlay
+    }
   })
 
   useEffect(() => {
@@ -213,11 +220,35 @@ export function Landing() {
       {/* your run, as a HUD */}
       {show3D && <Hud />}
 
+      {/* playing fullscreen — the way back */}
+      <AnimatePresence>
+        {playing && (
+          <motion.button
+            type="button"
+            key="restore-ui"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.35 }}
+            onClick={() => setPlaying(false)}
+            className="glass fixed right-4 top-4 z-30 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-white"
+          >
+            <Undo2 className="h-3.5 w-3.5 text-[#FF2E6E]" />
+            Show intro
+          </motion.button>
+        )}
+      </AnimatePresence>
+
       {/* reticle cursor — the pointer steers you, so it should look the part */}
       {!reduced && <Cursor />}
 
       {/* ——— header ——— */}
-      <header className="fixed inset-x-0 top-0 z-20">
+      <header
+        className={`fixed inset-x-0 top-0 z-20 transition-all duration-500 ${
+          playing ? "pointer-events-none invisible -translate-y-4 opacity-0" : ""
+        }`}
+        aria-hidden={playing}
+      >
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0A0F17]/90 via-[#0A0F17]/50 to-transparent" />
         <div className="relative mx-auto flex max-w-6xl items-center justify-between px-5 py-5 md:px-8">
           <a href="/" className="flex items-center gap-2.5">
@@ -247,7 +278,14 @@ export function Landing() {
           {/* mobile scrim — keeps CTAs legible while the scene stays forward */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#0A0F17]/85 via-[#0A0F17]/30 to-transparent sm:hidden" />
           <div className="relative mx-auto w-full max-w-6xl px-5 md:px-8">
-            <div className="max-w-2xl">
+            <div
+              className={`max-w-2xl transition-all duration-500 ${
+                playing
+                  ? "pointer-events-none invisible -translate-y-4 opacity-0"
+                  : ""
+              }`}
+              aria-hidden={playing}
+            >
               <motion.h1
                 initial={{ opacity: 0, y: 34 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -277,6 +315,17 @@ export function Landing() {
                 <p className="mt-4 text-sm text-[#8B98A9]">
                   Free on iOS and Android.
                 </p>
+                {coarse && show3D && (
+                  <button
+                    type="button"
+                    onClick={() => setPlaying(true)}
+                    aria-expanded={!playing}
+                    className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.12]"
+                  >
+                    <Gamepad2 className="h-3.5 w-3.5 text-[#FF2E6E]" />
+                    Hide text to play
+                  </button>
+                )}
                 {show3D &&
                   (tilt === "needsPerm" ? (
                     <button
@@ -305,13 +354,19 @@ export function Landing() {
           {(
             <motion.div
               initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.6, duration: 1 }}
+              animate={{ opacity: playing ? 0 : 1 }}
+              transition={
+                playing
+                  ? { duration: 0.3 }
+                  : { delay: 1.6, duration: 1 }
+              }
               className="absolute bottom-20 left-1/2 -translate-x-1/2 text-center sm:bottom-8"
               aria-hidden
             >
               <p className="mb-3 whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.2em] text-[#8B98A9]">
-                Scroll to see who&apos;s moving
+                {coarse
+                  ? "Swipe to see who's moving"
+                  : "Scroll to see who's moving"}
               </p>
               <div className="mx-auto flex h-12 w-px flex-col overflow-hidden">
                 <motion.span

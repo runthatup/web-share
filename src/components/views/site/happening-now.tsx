@@ -112,7 +112,11 @@ function EventTile({ e, featured }: { e: GlobeEvent; featured: boolean }) {
 // "Happening now" — a full-bleed snap rail of real events from the globe feed.
 export function HappeningNow() {
   const [events, setEvents] = useState<GlobeEvent[]>([])
+  const [coarse, setCoarse] = useState(false)
   useEffect(() => subscribeGlobeEvents(setEvents), [])
+  useEffect(() => {
+    setCoarse(window.matchMedia("(pointer: coarse)").matches)
+  }, [])
 
   const live = events.filter((e) => e.phase === "live")
   const soon = events.filter((e) => e.phase === "upcoming")
@@ -132,7 +136,9 @@ export function HappeningNow() {
           </p>
         </div>
         {rail.length >= 3 && (
-          <span className="hidden text-xs text-[#8B98A9] sm:block">drag →</span>
+          <span className="text-xs text-[#8B98A9]">
+            {coarse ? "swipe →" : "drag →"}
+          </span>
         )}
       </div>
 
