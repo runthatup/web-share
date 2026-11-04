@@ -19,8 +19,8 @@ function EventLine({ e }: { e: GlobeEvent }) {
           e.phase === "live" ? "bg-[#FF2E6E]" : "bg-[#FFA113]"
         }`}
       />
-      <span className="max-w-44 truncate font-semibold text-white">{e.title}</span>
-      <span className="shrink-0 text-[#9AA6B8]">
+      <span className="max-w-28 truncate font-semibold text-white sm:max-w-44">{e.title}</span>
+      <span className="min-w-0 truncate text-[#9AA6B8]">
         {where}
         {where && " · "}
         {e.phase === "live" ? `${e.participantCount} moving` : "starting soon"}
@@ -81,7 +81,7 @@ export function Hud() {
       className="pointer-events-none fixed inset-x-0 bottom-6 z-20 flex justify-center px-4"
       aria-hidden={hidden}
     >
-      <div className="glass flex max-w-full items-center gap-4 rounded-full py-2 pl-4 pr-5 text-xs sm:gap-6 sm:text-sm">
+      <div className="glass flex max-w-full items-center gap-4 overflow-hidden rounded-full py-2 pl-4 pr-5 text-xs sm:gap-6 sm:text-sm">
         {/* you */}
         <span className="inline-flex shrink-0 items-center gap-2">
           <Footprints className="h-3.5 w-3.5 text-[#FF2E6E]" />
