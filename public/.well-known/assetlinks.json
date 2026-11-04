@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.runthatup",
+      "sha256_cert_fingerprints": [
+        "B8:51:27:D0:C7:D9:FE:96:02:99:3C:CC:88:C7:2F:21:01:16:2F:88:00:40:4D:D9:51:47:B9:34:13:9D:76:CA"
+      ]
+    }
+  }
+]

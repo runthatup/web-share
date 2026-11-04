@@ -2,7 +2,7 @@ const SECTIONS: { title: string; paragraphs: string[] }[] = [
   {
     title: "Overview",
     paragraphs: [
-      "This policy describes how RunThatUp collects, uses, and shares information when you use our mobile apps, websites, and related services. It is written in general terms so it can apply across our products and platforms.",
+      "This policy describes how RunThatUp collects, uses, and shares information when you use the runthatup mobile apps, websites, and related services, including Google Health Connect and Apple Health.",
     ],
   },
   {
@@ -16,8 +16,13 @@ const SECTIONS: { title: string; paragraphs: string[] }[] = [
   {
     title: "Health and Fitness Data",
     paragraphs: [
-      "If you choose to connect a health platform (such as Apple Health or Android Health Connect), we read activity data you authorize — typically steps, distance, and energy burned — so we can record your progress in events and update rankings.",
-      "This data is used only to operate fitness features you opt into. We do not sell health or fitness data, and we do not use it for advertising. You can revoke access at any time in your device or health-platform settings. Revoking access does not automatically delete data already uploaded; you can request deletion as described below.",
+      "RunThatUp is a social fitness app. Its core features are (1) a daily activity dashboard and (2) timed community fitness events. Each event is scored on one activity metric: steps, walking/running distance, or active calories burned. Live leaderboards and event results only work if we can read that metric for the event window.",
+      "Health access is optional and opt-in. If you connect Android Health Connect (or Apple Health on iOS), we request read-only access to the activity types below. We do not write data to Health Connect, we do not read clinical records, heart rate, sleep, or location from Health Connect, and we do not use health data for advertising or sell it.",
+      "Steps (step count only, not cadence): We read your step count to show today's steps on the home screen and, when you join a step event, to record how many steps you took between the event start and end so we can rank you on that event's leaderboard.",
+      "Distance: We read walking and running distance to show today's distance on the home screen and, when you join a distance event, to record distance covered during the event window so we can rank you on that event's leaderboard.",
+      "Active calories burned: We read active (activity) calories to show today's calories on the home screen and, when you join a calorie event, to record calories burned during the event window so we can rank you on that event's leaderboard. We do not read basal/resting calories.",
+      "Background read (Health Connect READ_HEALTH_DATA_IN_BACKGROUND): Events often last hours while your phone is locked or the app is not on screen. Background read lets us refresh the same three activity totals during an event you have started, then update your live ranking, even when you are not looking at the app. We only use background reads while you have an active event session. We stop them when the event ends. Background access is not used to collect health data when you are not in an event.",
+      "When you participate in an event, the step, distance, and calorie totals for that event window are sent to our servers so other participants can see rankings and results. Totals shown only on Today's Activity stay on-device unless they are also part of an event you joined. You can disconnect Health Connect at any time in Health Connect or Android settings. Disconnecting does not automatically delete event results already saved; you can request deletion as described below.",
     ],
   },
   {

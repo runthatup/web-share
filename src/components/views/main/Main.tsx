@@ -18,7 +18,7 @@ export function Main() {
 
   const features = [
     { icon: Users, title: "Social Events", description: "Join challenges with friends" },
-    { icon: Activity, title: "Health Sync", description: "Apple Health integration" },
+    { icon: Activity, title: "Health Sync", description: "Apple Health and Health Connect" },
     { icon: Target, title: "Personal Goals", description: "Track your progress" },
   ]
 
