@@ -1,3 +1,5 @@
+import Image from "next/image"
+
 const SECTIONS: { title: string; paragraphs: string[] }[] = [
   {
     title: "Overview",
@@ -68,26 +70,47 @@ export function Privacy() {
   const year = new Date().getFullYear()
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-white via-gray-50 to-pink-50">
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col px-4 py-12 sm:px-6 lg:px-8">
-        <a href="/" className="mb-10 text-2xl font-bold text-[#CC0256]">
-          RunThatUp
+    <div className="relative min-h-screen bg-[#0A0F17]">
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(90% 50% at 50% -10%, rgba(255,46,110,0.10), transparent 60%)",
+        }}
+      />
+      <main className="relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col px-4 py-12 sm:px-6 lg:px-8">
+        <a href="/" className="mb-10 flex items-center gap-2.5">
+          <Image
+            src="/rtu-outline.png"
+            alt=""
+            width={26}
+            height={26}
+            className="object-contain"
+          />
+          <span className="font-display text-2xl font-bold text-white">
+            RunThatUp
+          </span>
         </a>
 
         <header className="mb-10 space-y-3">
-          <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">Privacy Policy</h1>
-          <p className="text-sm text-gray-600">Last updated: August 26, 2026</p>
-          <p className="text-base leading-relaxed text-gray-600">
-            How we collect, use, and protect information across the RunThatUp apps and websites.
+          <h1 className="font-display text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl">
+            Privacy Policy
+          </h1>
+          <p className="text-sm text-[#7D899B]">Last updated: August 26, 2026</p>
+          <p className="text-base leading-relaxed text-[#9AA6B8]">
+            How we collect, use, and protect information across the RunThatUp
+            apps and websites.
           </p>
         </header>
 
-        <article className="space-y-8 rounded-3xl border border-gray-200/50 bg-white/90 p-6 shadow-sm sm:p-10">
+        <article className="glass-solid space-y-9 rounded-3xl p-6 sm:p-10">
           {SECTIONS.map((section) => (
             <section key={section.title} className="space-y-3">
-              <h2 className="text-lg font-semibold text-gray-900">{section.title}</h2>
+              <h2 className="font-display text-lg font-semibold text-white">
+                {section.title}
+              </h2>
               {section.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="text-base leading-relaxed text-gray-600">
+                <p key={paragraph} className="leading-relaxed text-[#9AA6B8]">
                   {paragraph}
                 </p>
               ))}
@@ -95,10 +118,16 @@ export function Privacy() {
           ))}
 
           <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-gray-900">Contact</h2>
-            <p className="text-base leading-relaxed text-gray-600">
-              Questions about this policy, or requests related to your information, can be sent to{" "}
-              <a href="mailto:dev@runthatup.com" className="font-semibold text-[#CC0256]">
+            <h2 className="font-display text-lg font-semibold text-white">
+              Contact
+            </h2>
+            <p className="leading-relaxed text-[#9AA6B8]">
+              Questions about this policy, or requests related to your
+              information, can be sent to{" "}
+              <a
+                href="mailto:dev@runthatup.com"
+                className="font-semibold text-[#FF2E6E] underline-offset-4 hover:underline"
+              >
                 dev@runthatup.com
               </a>
               .
@@ -106,13 +135,13 @@ export function Privacy() {
           </section>
         </article>
 
-        <footer className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-gray-200/50 pt-6 text-sm text-gray-600 sm:flex-row sm:items-center">
-          <a href="/" className="hover:text-[#CC0256]">
+        <footer className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-sm text-[#7D899B] sm:flex-row sm:items-center">
+          <a href="/" className="transition-colors hover:text-white">
             Back to home
           </a>
-          <p>© {year} RunThatUp</p>
+          <p suppressHydrationWarning>© {year} RunThatUp</p>
         </footer>
-      </div>
+      </main>
     </div>
   )
 }

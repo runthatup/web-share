@@ -37,27 +37,28 @@ function StripeReturnContent() {
 
   return (
     <PageLayout>
-      <Card className="w-full max-w-md border-0 shadow-xl">
+      <Card className="w-full max-w-md border-0 bg-transparent shadow-none" style={{ background: "var(--glass-solid)", border: "1px solid var(--hairline)", borderRadius: "24px" }}>
         <CardHeader className="text-center pb-2">
           <div className="mx-auto mb-4">
             <CheckCircleIcon />
           </div>
-          <CardTitle className="text-xl text-foreground">
+          <CardTitle className="font-display text-xl text-foreground">
             You&apos;re All Done Here
           </CardTitle>
-          <CardDescription className="text-base">
+          <CardDescription className="text-base text-muted-foreground">
             You can now close this page and return to the app to continue.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="bg-secondary/50 rounded-lg p-4 text-center">
+          <div className="rounded-xl p-4 text-center" style={{ background: "var(--raised)" }}>
             <p className="text-sm text-muted-foreground">
               If you still need to provide additional information, you&apos;ll be able to do so from the app.
             </p>
           </div>
           <button
             onClick={handleDone}
-            className="w-full py-3 px-4 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors active:scale-[0.98]"
+            className="w-full rounded-full py-3 px-4 text-base font-semibold text-white transition-transform duration-200 hover:scale-[1.02] active:scale-95"
+            style={{ background: "var(--accent)" }}
           >
             Return to App
           </button>
@@ -70,7 +71,7 @@ function StripeReturnContent() {
 function PageSkeleton() {
   return (
     <PageLayout>
-      <Card className="w-full max-w-md border-0 shadow-xl">
+      <Card className="w-full max-w-md border-0 bg-transparent shadow-none" style={{ background: "var(--glass-solid)", border: "1px solid var(--hairline)", borderRadius: "24px" }}>
         <CardHeader className="text-center pb-2">
           <div className="mx-auto mb-4">
             <div className="w-16 h-16 bg-secondary rounded-full animate-pulse" />
@@ -91,8 +92,17 @@ function PageSkeleton() {
 
 function PageLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background to-secondary/30 flex items-center justify-center p-4">
-      {children}
+    <div className="relative min-h-screen flex items-center justify-center p-4" style={{ background: "var(--ground)" }}>
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(80% 55% at 50% 0%, rgba(255,46,110,0.10), transparent 65%)",
+        }}
+      />
+      <div className="relative z-10 w-full flex justify-center">
+        {children}
+      </div>
       {/* Powered by Stripe badge */}
       <div className="fixed bottom-4 left-0 right-0 flex justify-center">
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -106,9 +116,10 @@ function PageLayout({ children }: { children: React.ReactNode }) {
 
 function CheckCircleIcon() {
   return (
-    <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
+    <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ background: "var(--accent-soft)" }}>
       <svg
-        className="w-8 h-8 text-primary"
+        className="w-8 h-8"
+        style={{ color: "var(--accent)" }}
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"

@@ -18,6 +18,10 @@ const config: Config = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-barlow)', 'system-ui', 'sans-serif'],
+      },
       colors: {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
@@ -41,8 +45,21 @@ const config: Config = {
           foreground: 'hsl(var(--muted-foreground))',
         },
         accent: {
-          DEFAULT: 'hsl(var(--accent))',
+          DEFAULT: 'hsl(var(--accent-h))',
           foreground: 'hsl(var(--accent-foreground))',
+        },
+        rtu: {
+          ground: 'var(--ground)',
+          text: 'var(--text)',
+          muted: 'var(--text-muted)',
+          faint: 'var(--text-faint)',
+          accent: 'var(--accent)',
+          brand: 'var(--accent-brand)',
+          distance: 'var(--distance)',
+          calories: 'var(--calories)',
+          gold: 'var(--gold)',
+          silver: 'var(--silver)',
+          bronze: 'var(--bronze)',
         },
         popover: {
           DEFAULT: 'hsl(var(--popover))',
