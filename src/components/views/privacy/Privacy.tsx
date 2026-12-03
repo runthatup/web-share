@@ -136,9 +136,14 @@ export function Privacy() {
         </article>
 
         <footer className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-sm text-[#8B98A9] sm:flex-row sm:items-center">
-          <a href="/" className="transition-colors hover:text-white">
-            Back to home
-          </a>
+          <div className="flex items-center gap-6">
+            <a href="/" className="transition-colors hover:text-white">
+              Back to home
+            </a>
+            <a href="/terms" className="transition-colors hover:text-white">
+              Terms of Service
+            </a>
+          </div>
           <p suppressHydrationWarning>© {year} RunThatUp</p>
         </footer>
       </main>

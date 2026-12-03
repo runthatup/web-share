@@ -74,12 +74,14 @@ export function ShareLanding() {
           </div>
         </motion.div>
 
-        <a
-          href="/privacy"
-          className="absolute bottom-6 text-xs text-[#8B98A9] transition-colors hover:text-white"
-        >
-          Privacy Policy
-        </a>
+        <div className="absolute bottom-6 flex items-center gap-5 text-xs text-[#8B98A9]">
+          <a href="/privacy" className="transition-colors hover:text-white">
+            Privacy Policy
+          </a>
+          <a href="/terms" className="transition-colors hover:text-white">
+            Terms of Service
+          </a>
+        </div>
       </div>
     </main>
   )

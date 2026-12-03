@@ -550,6 +550,12 @@ export function Landing() {
                   Privacy Policy
                 </a>
                 <a
+                  href="/terms"
+                  className="text-[#9AA6B8] transition-colors hover:text-white"
+                >
+                  Terms of Service
+                </a>
+                <a
                   href={config.appStoreUrl}
                   target="_blank"
                   rel="noopener noreferrer"

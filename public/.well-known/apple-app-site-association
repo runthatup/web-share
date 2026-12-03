@@ -4,7 +4,7 @@
     "details": [
       {
         "appID": "663Y6A2TXL.com.runthatup",
-        "paths": ["NOT /privacy", "NOT /privacy/*", "*"]
+        "paths": ["NOT /privacy", "NOT /privacy/*", "NOT /terms", "NOT /terms/*", "*"]
       }
     ]
   }
